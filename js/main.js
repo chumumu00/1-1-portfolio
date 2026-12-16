@@ -102,6 +102,8 @@ form.addEventListener('submit', (event) => {
   form.reset();
 });
 // ========== 7. GitHub 프로젝트 불러오기 ==========
+// 상태를 projectState 한 곳에서만 관리하고(중앙화), 바꿀 때마다 renderProjects로 다시 그린다(재렌더).
+// status 값 하나로 화면이 정해져서 로딩과 카드가 섞이지 않는다(예측 가능성).
 let projectState = { status: 'loading', repos: [] };
 
 const setProjectState = (newState) => {
