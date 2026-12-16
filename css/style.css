@@ -22,7 +22,7 @@
   --color-sub: #aaaaaa;
   --color-primary: #8fb8b0;
   --color-card: #1f1f1f;
-  --color-header: rgba(243, 237, 201, 0.95);
+  --color-header: rgba(18, 18, 18, 0.95);
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 [data-theme="dark"] .btn,
