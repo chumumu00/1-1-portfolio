@@ -101,3 +101,63 @@ form.addEventListener('submit', (event) => {
   successMessage.textContent = `${name.value}님, 메시지가 잘 전송되었어요!`;
   form.reset();
 });
+// ========== 7. GitHub 프로젝트 불러오기 ==========
+let projectState = { status: 'loading', repos: [] };
+
+const setProjectState = (newState) => {
+  projectState = { ...projectState, ...newState };
+  renderProjects();
+};
+
+const createCard = ({ name, description, language, html_url }) => `
+  <article class="card">
+    <h3>${name}</h3>
+    <p>${description ?? '아직 설명이 없어요.'}</p>
+    <span class="card-lang">${language ?? '기타'}</span>
+    <a href="${html_url}" target="_blank">GitHub에서 보기 →</a>
+  </article>
+`;
+const renderProjects = () => {
+  const { status, repos } = projectState;
+
+  if (status === 'loading') {
+    projectList.innerHTML = `
+      <div class="status">
+        <div class="spinner"></div>
+        <p>프로젝트를 불러오는 중이에요...</p>
+      </div>`;
+  } else if (status === 'error') {
+    projectList.innerHTML = `
+      <div class="status">
+        <p>프로젝트를 불러올 수 없습니다.</p>
+        <button type="button" class="btn retry-btn">다시 시도</button>
+      </div>`;
+  } else if (status === 'empty') {
+    projectList.innerHTML = `<p class="status">표시할 프로젝트가 없습니다.</p>`;
+  } else {
+    projectList.innerHTML = repos.map(createCard).join('');
+  }
+};
+const fetchProjects = async () => {
+  setProjectState({ status: 'loading' });
+  try {
+    const url = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated`;
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`요청 실패: ${response.status}`);
+    const data = await response.json();
+    const repos = data.filter((repo) => !repo.fork);
+    setProjectState({ status: repos.length === 0 ? 'empty' : 'success', repos });
+  } catch (error) {
+    console.error(error);
+    setProjectState({ status: 'error' });
+  }
+};
+
+// 다시 시도 버튼은 나중에 생기므로, 부모에 이벤트를 걸어 둔다
+projectList.addEventListener('click', (event) => {
+  if (event.target.classList.contains('retry-btn')) {
+    fetchProjects();
+  }
+});
+
+fetchProjects();
