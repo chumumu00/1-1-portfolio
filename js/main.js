@@ -153,7 +153,9 @@ const fetchProjects = async () => {
   }
 };
 
-// 다시 시도 버튼은 나중에 생기므로, 부모에 이벤트를 걸어 둔다
+// 다시 시도 버튼은 에러 때 나중에 생기는 버튼이라 직접 이벤트를 붙일 수 없다.
+// 그래서 항상 있는 부모(project-list)에 한 번만 걸고, 누른 게 retry-btn인지 확인한다 (이벤트 위임).
+// onclick 대신 addEventListener를 써서 HTML과 JS 동작을 분리한다.
 projectList.addEventListener('click', (event) => {
   if (event.target.classList.contains('retry-btn')) {
     fetchProjects();
