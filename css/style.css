@@ -5,7 +5,7 @@
   --color-sub: #666666;
   --color-primary: #437a74;
   --color-card: #fbf8ea
-  --color-header: rgba(255, 255, 255, 0.95);
+  --color-header: rgba(243, 237, 201, 0.95);
   --font-main: 'Pretendard', 'Noto Sans KR', sans-serif;
   --space-s: 8px;
   --space-m: 16px;
@@ -25,6 +25,8 @@
   --color-header: rgba(243, 237, 201, 0.95);
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
+[data-theme="dark"] .btn,
+[data-theme="dark"] .scroll-top { color: #121212; }
 
 /* ========== 2. 기본 스타일 ========== */
 * {
@@ -39,6 +41,7 @@ body {
   color: var(--color-text);
   line-height: 1.6;
   transition: background-color 0.3s, color 0.3s;
+  word-break: keep-all;
 }
 
 img { max-width: 100%; display: block; }
