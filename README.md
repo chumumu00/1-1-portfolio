@@ -103,6 +103,12 @@ https://chumumu00.github.io/1-1-portfolio/
 
 ## 스크린샷
 
+### 만드는 과정
+폴더 구조를 먼저 만들고, HTML만으로 내용과 구조를 짠 다음 CSS로 꾸미고 JS로 기능을 더했습니다.
+
+![폴더 구조](docs/screenshots/01_folder_structure.png)
+![CSS 적용 전 HTML만 있는 화면](docs/screenshots/02_html_only.png)
+
 ### 데스크톱
 ![데스크톱 화면](docs/screenshots/03_css_desktop.png)
 
